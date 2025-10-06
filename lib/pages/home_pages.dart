@@ -185,7 +185,7 @@ class _HomePageState extends State<HomePage> {
           const Divider(height: 0),
           Expanded(
             child: _tasks.isEmpty
-                ? const Center(child: Text('No hay tareas agregadas'))
+                ? const Center(child: Text('No hay tareas agregadas aun'))
                 : ListView.separated(
                     itemCount: _tasks.length,
                     separatorBuilder: (context, _) => const Divider(height: 0),
@@ -202,7 +202,9 @@ class _HomePageState extends State<HomePage> {
                             decoration: t.done
                                 ? TextDecoration.lineThrough
                                 : null,
-                            color: t.done ? Colors.black54 : null,
+                            color: t.done
+                                ? const Color.fromARGB(137, 8, 25, 154)
+                                : null,
                           ),
                         ),
                         subtitle: Text('Fecha: ${_fmt(t.date)}'),
